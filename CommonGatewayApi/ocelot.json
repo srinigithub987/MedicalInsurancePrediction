@@ -1,0 +1,116 @@
+{
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5100"
+  },
+  "Routes": [
+
+    // --- Public Routes ---
+    {
+      "UpstreamPathTemplate": "/gateway/login",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamPathTemplate": "/api/Users/login",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5233
+        }
+      ]
+    },
+    {
+      "UpstreamPathTemplate": "/gateway/login/post",
+      "UpstreamHttpMethod": [ "Post" ],
+      "DownstreamPathTemplate": "/api/Users/login",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5233
+        }
+      ]
+    },
+    {
+      "UpstreamPathTemplate": "/gateway/Registration",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamPathTemplate": "/api/Registration",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5233
+        }
+      ]
+    },
+    {
+      "UpstreamPathTemplate": "/gateway/Registration/post",
+      "UpstreamHttpMethod": [ "Post", "Put" ],
+      "DownstreamPathTemplate": "/api/Registration",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5233
+        }
+      ]
+    },
+    // --- Protected Routes (Authentication Applied) ---
+    {
+      "UpstreamPathTemplate": "/gateway/QuestionnaireMaster",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamPathTemplate": "/api/QuestionnaireMaster",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5059
+        }
+      ]
+    },
+    {
+      "UpstreamPathTemplate": "/gateway/QuestionnaireMaster/post",
+      "UpstreamHttpMethod": [ "Post" ],
+      "DownstreamPathTemplate": "/api/QuestionnaireMaster/Submit",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5059
+        }
+      ]
+    },
+    {
+      "UpstreamPathTemplate": "/gateway/Question",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamPathTemplate": "/api/Question",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5059
+        }
+      ]
+    },
+    {
+      "UpstreamPathTemplate": "/gateway/Question/post",
+      "UpstreamHttpMethod": [ "Post" ],
+      "DownstreamPathTemplate": "/api/Question/Submit",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5059
+        }
+      ]
+    }
+  ],
+  "AuthenticationProviders": [
+    {
+      "ProviderKey": "Bearer",
+      "ProviderRootUrl": "http://localhost:5100",
+      "ApiName": "",
+      "RequireHttps": false,
+      "AllowedAudiences": [  ],
+      "AllowedScopes": [  ]
+    }
+  ]
+}

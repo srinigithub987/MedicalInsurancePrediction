@@ -1,0 +1,6 @@
+@CommonGatewayApi_HostAddress = http://localhost:5100
+
+GET {{CommonGatewayApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
